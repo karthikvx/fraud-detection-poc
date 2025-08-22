@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyi
+
+# Virtual Environments
+venv/
+env/
+.venv/
+.env/
+
+# IDEs
+.idea/
+.vscode/
+*.sublime-workspace
+
+# Editors
+.pytest_cache/
+*.egg-info/
+
+# Docker
+Dockerfile.old
+docker-compose.override.yml
+
+# Kubernetes
+k8s/cache/
+
+# Data
+data/raw/
+data/processed/
+
+# Logs
+logs/
+*.log
+
+# Sensitive Files
+.env
+*.key
+*.pem
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# CI/CD
+.github/workflows/*.yml.swp
+
+# Models
+src/models/*.pkl
+
+# Documentation
+docs/*.swp
+
+# Temporary Files
+*.swp
+*.swo
+
+# FastAPI
+.fastapi_cache/

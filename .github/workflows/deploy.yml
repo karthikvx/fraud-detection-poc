@@ -1,0 +1,15 @@
+# .github/workflows/deploy.yml
+name: CI/CD Pipeline
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Build Docker image
+        run: docker build -t fraud-detection-service .
+      - name: Push to Docker Hub
+        run: |
+          echo "$DOCKER_HUB_PASSWORD" | docker login -u "$DOCKER_HUB_USERNAME" --password-stdin
+          docker tag fraud-detection-service $DOCKER_HUB_USERNAME/fraud-detection-service:${{ github.sha }}
+          docker push $DOCKER_HUB_USERNAME/fraud-detection-service:${{ github.sha }}

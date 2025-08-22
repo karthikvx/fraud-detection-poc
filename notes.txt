@@ -1,0 +1,6 @@
+Notes:
+
+Model Loading: The main.py checks if the model file exists before loading it. In a production environment, ensure the model file (fraud_detection_model.pkl) is present in src/models/.
+Redis: Tests assume a Redis server is running locally or accessible. Use Docker to start Redis if needed:
+docker run --name redis-server -p 6379:6379 -d redis
+Feature Engineering: The hour_of_day field in schemas.py is assumed to be part of the transaction data. Adjust as needed based on your actual feature set.
